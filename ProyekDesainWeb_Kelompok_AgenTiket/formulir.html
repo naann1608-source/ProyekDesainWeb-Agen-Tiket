@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Input — Sistem Agen Tiket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="formulir">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark tn-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <span>U Ticket</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="master.html"><i class="bi bi-database me-1"></i>Data Master</a></li>
+            <li class="nav-item"><a class="nav-link" href="transaksi.html"><i class="bi bi-receipt me-1"></i>Data Transaksi</a></li>
+            <li class="nav-item"><a class="nav-link active" href="formulir.html"><i class="bi bi-ui-checks me-1"></i>Formulir</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="bi bi-bar-chart-line me-1"></i>Laporan</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    <section class="tn-hero-header mb-4 text-center d-flex flex-column align-items-center gap-3">
+      <h1 class="h3 fw-bold mb-1">Formulir Input Data</h1>
+      <p class="mb-0 opacity-75">Input pesanan otomatis menerbitkan data pada tabel pesanan, tiket, dan pembayaran.</p>
+    </section>
+
+    <ul class="nav nav-pills justify-content-center mb-3 gap-2" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-semibold" data-bs-toggle="pill" data-bs-target="#panel-psn" type="button" role="tab">
+          <i class="bi bi-ticket-perforated me-1"></i>Pesanan Baru
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#panel-agn" type="button" role="tab">
+          <i class="bi bi-shop me-1"></i>Tambah Agen
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#panel-plg" type="button" role="tab">
+          <i class="bi bi-person-plus me-1"></i>Tambah Pelanggan
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#panel-jdw" type="button" role="tab">
+          <i class="bi bi-calendar-plus me-1"></i>Tambah Jadwal
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Form Pesanan Baru -->
+      <section class="tab-pane fade show active" id="panel-psn" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="tn-card p-4">
+              <h2 class="h5 fw-bold mb-3">Formulir Transaksi Pesanan Baru</h2>
+              <form id="formPesananBaru" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="psnAgen" class="form-label fw-semibold">Agen Penjualan</label>
+                    <select id="psnAgen" class="form-select" required></select>
+                    <div class="invalid-feedback">Pilih agen yang melayani.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="psnPelanggan" class="form-label fw-semibold">Pelanggan</label>
+                    <select id="psnPelanggan" class="form-select" required></select>
+                    <div class="invalid-feedback">Pilih pelanggan terdaftar.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="psnJadwal" class="form-label fw-semibold">Jadwal Keberangkatan</label>
+                    <select id="psnJadwal" class="form-select" required></select>
+                    <div class="invalid-feedback">Pilih jadwal perjalanan.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="psnJumlah" class="form-label fw-semibold">Jumlah Tiket</label>
+                    <input type="number" id="psnJumlah" class="form-control" min="1" max="10" value="1" required>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="psnMetode" class="form-label fw-semibold">Metode Pembayaran</label>
+                    <select id="psnMetode" class="form-select" required>
+                      <option value="">-- Pilih --</option>
+                      <option value="Transfer Bank">Transfer Bank</option>
+                      <option value="QRIS">QRIS</option>
+                      <option value="Tunai">Tunai</option>
+                    </select>
+                    <div class="invalid-feedback">Pilih metode pembayaran.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="psnStatus" class="form-label fw-semibold">Status Pesanan</label>
+                    <select id="psnStatus" class="form-select" required>
+                      <option value="Menunggu">Menunggu</option>
+                      <option value="Diproses">Diproses</option>
+                      <option value="Lunas">Lunas</option>
+                    </select>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" class="btn btn-tn-navy-teal px-4"><i class="bi bi-check2-circle me-1"></i>Simpan Pesanan</button>
+                    <button type="reset" class="btn btn-light">Reset</button>
+                    <a href="transaksi.html" class="btn btn-outline-secondary ms-auto">Lihat Transaksi</a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="tn-card p-4 bg-light h-100">
+              <h3 class="h6 fw-bold text-uppercase text-muted mb-3">Ringkasan Otomatis</h3>
+              <div id="psnSummary"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Tambah Agen -->
+      <section class="tab-pane fade" id="panel-agn" role="tabpanel">
+        <div class="tn-card p-4">
+          <h2 class="h5 fw-bold mb-3">Tambah Data Agen </h2>
+          <form id="formAgenBaru" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label for="agnNama" class="form-label fw-semibold">Nama Agen</label><input type="text" id="agnNama" class="form-control" placeholder="Contoh: Agen Salatiga" required></div>
+              <div class="col-md-6"><label for="agnTelp" class="form-label fw-semibold">No. Telepon</label><input type="tel" id="agnTelp" class="form-control" placeholder="0812xxxxxxxx" required></div>
+              <div class="col-12"><label for="agnAlamat" class="form-label fw-semibold">Alamat</label><input type="text" id="agnAlamat" class="form-control" placeholder="Jl. ..." required></div>
+              <div class="col-12"><button type="submit" class="btn btn-tn-navy-teal px-4">Simpan Agen</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Form Tambah Pelanggan -->
+      <section class="tab-pane fade" id="panel-plg" role="tabpanel">
+        <div class="tn-card p-4">
+          <h2 class="h5 fw-bold mb-3">Tambah Data Pelanggan</h2>
+          <form id="formPelangganBaru" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-4"><label for="plgNama" class="form-label fw-semibold">Nama Pelanggan</label><input type="text" id="plgNama" class="form-control" required></div>
+              <div class="col-md-4"><label for="plgTelepon" class="form-label fw-semibold">No. Telepon</label><input type="tel" id="plgTelepon" class="form-control" required></div>
+              <div class="col-md-4"><label for="plgEmail" class="form-label fw-semibold">Email</label><input type="email" id="plgEmail" class="form-control" required></div>
+              <div class="col-12"><button type="submit" class="btn btn-tn-navy-teal px-4">Simpan Pelanggan</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Form Tambah Jadwal -->
+      <section class="tab-pane fade" id="panel-jdw" role="tabpanel">
+        <div class="tn-card p-4">
+          <h2 class="h5 fw-bold mb-3">Tambah Data Jadwal</h2>
+          <form id="formJadwalBaru" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="jdwJenis" class="form-label fw-semibold">Jenis Transportasi</label>
+                <select id="jdwJenis" class="form-select" required>
+                  <option value="">-- Pilih --</option>
+                  <option value="Bus">Bus</option>
+                  <option value="Kereta">Kereta</option>
+                  <option value="Travel">Travel</option>
+                </select>
+              </div>
+              <div class="col-md-4"><label for="jdwAsal" class="form-label fw-semibold">Kota Asal</label><input type="text" id="jdwAsal" class="form-control" value="Semarang" required></div>
+              <div class="col-md-4"><label for="jdwTujuan" class="form-label fw-semibold">Kota Tujuan</label><input type="text" id="jdwTujuan" class="form-control" placeholder="Contoh: Malang" required></div>
+              <div class="col-md-4"><label for="jdwTanggal" class="form-label fw-semibold">Tanggal Berangkat</label><input type="date" id="jdwTanggal" class="form-control" required></div>
+              <div class="col-md-4"><label for="jdwJam" class="form-label fw-semibold">Jam Berangkat</label><input type="time" id="jdwJam" class="form-control" required></div>
+              <div class="col-md-4"><label for="jdwHarga" class="form-label fw-semibold">Harga (Rp)</label><input type="number" id="jdwHarga" class="form-control" min="0" required></div>
+              <div class="col-12"><button type="submit" class="btn btn-tn-navy-teal px-4">Simpan Jadwal</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="tn-footer py-4">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-7 small">
+          <strong class="text-white">Sistem Agen Tiket</strong> &mdash; Firman Andika Putra (25670050) &amp; Arnanza Amirul Khafi (25670069).
+        </div>
+        <div class="col-md-5 text-md-end small">
+          <button type="button" id="btnResetDemo" class="btn btn-sm btn-outline-light me-2">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Data Demo
+          </button>
+          <a href="index.html">Beranda</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

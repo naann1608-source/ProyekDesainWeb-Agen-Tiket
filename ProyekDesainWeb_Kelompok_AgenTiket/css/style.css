@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Sistem Agen Tiket (db_agen_tiket) - Stylesheet Kustom (CSS3)
+   Proyek Akhir Desain Web — Firman Andika Putra & Arnanza Amirul Khafi
+   Universitas PGRI Semarang
+   ========================================================================== */
+
+:root {
+  --tn-navy: #0f2942;
+  --tn-navy-dark: #0a1c2e;
+  --tn-teal: #0e7c86;
+  --tn-teal-light: #e6f4f6;
+  --tn-amber: #f59e0b;
+  --tn-amber-soft: #fef3c7;
+  --tn-bg: #e3e3e3;
+  --tn-surface: #ffffff;
+  --tn-text: #1e293b;
+  --tn-muted: #64748b;
+  --tn-border: #e2e8f0;
+  --tn-radius: 1rem;
+  --tn-shadow: 0 10px 30px rgba(15, 41, 66, 0.07);
+  --tn-shadow-sm: 0 4px 12px rgba(15, 41, 66, 0.05);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--tn-bg);
+  color: var(--tn-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar */
+.tn-navbar {
+  background-color: var(--tn-navy);
+  box-shadow: 0 4px 18px rgba(10, 28, 46, 0.16);
+}
+
+.tn-navbar .navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.tn-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 0.6rem;
+  transition: all 0.2s ease;
+}
+
+.tn-navbar .nav-link:hover,
+.tn-navbar .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.tn-navbar .nav-link.active {
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--tn-amber);
+}
+
+/* Hero Section */
+.tn-hero {
+  background: linear-gradient(135deg, var(--tn-navy) 0%, #154065 60%, var(--tn-teal) 100%);
+  color: #ffffff;
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--tn-shadow);
+}
+
+.tn-hero-header {
+  background: linear-gradient(135deg, var(--tn-navy) 0%, #154065 60%, var(--tn-teal) 100%);
+  color: #ffffff;
+  border-radius: 1.15rem;
+  padding: 1.75rem 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--tn-shadow-sm);
+}
+
+.tn-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fef3c7;
+}
+
+/* Cards */
+.tn-card {
+  background: var(--tn-surface);
+  border: 1px solid var(--tn-border);
+  border-radius: var(--tn-radius);
+  box-shadow: var(--tn-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tn-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--tn-shadow);
+}
+
+.tn-stat-card { border-left: 4px solid var(--tn-teal); }
+.tn-stat-card.amber { border-left-color: var(--tn-amber); }
+.tn-stat-card.navy { border-left-color: var(--tn-navy); }
+.tn-stat-card.green { border-left-color: #16a34a; }
+
+.tn-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  background-color: var(--tn-teal-light);
+  color: var(--tn-teal);
+  flex-shrink: 0;
+}
+
+.tn-icon-box.amber { background-color: var(--tn-amber-soft); color: #b45309; }
+.tn-icon-box.navy { background-color: #e2e8f0; color: var(--tn-navy); }
+.tn-icon-box.green { background-color: #dcfce7; color: #15803d; }
+
+/* Buttons */
+.btn-tn-primary {
+  background-color: var(--tn-teal);
+  border-color: var(--tn-teal);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-tn-primary:hover,
+.btn-tn-primary:focus {
+  background-color: #0b636b;
+  border-color: #0b636b;
+  color: #ffffff;
+}
+
+.btn-tn-amber {
+  background-color: var(--tn-amber);
+  border-color: var(--tn-amber);
+  color: var(--tn-navy-dark);
+  font-weight: 700;
+}
+
+.btn-tn-amber:hover,
+.btn-tn-amber:focus {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.btn-tn-navy-teal {
+  background: linear-gradient(135deg, var(--tn-navy) 0%, #154065 60%, var(--tn-teal) 100%);
+  border: none;
+  color: #ffffff;
+}
+
+.btn-tn-navy-teal:hover,
+.btn-tn-navy-teal:focus {
+  background: linear-gradient(135deg, #0b2035 0%, #113452 60%, #0b636b 100%);
+  color: #ffffff;
+}
+
+/* Warna tombol tab aktif (Tabel Agen, dll.) */
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, var(--tn-navy) 0%, #154065 60%, var(--tn-teal) 100%);
+  color: #ffffff;
+}
+
+/* Warna teks tab yang tidak aktif */
+.nav-pills .nav-link {
+  color: var(--tn-navy);
+}
+
+/* Page Header */
+.tn-page-header {
+  background: linear-gradient(90deg, var(--tn-navy) 0%, #154065 100%);
+  color: #ffffff;
+  border-radius: 1.15rem;
+  padding: 1.75rem 2rem;
+  box-shadow: var(--tn-shadow-sm);
+}
+
+/* Tables */
+.tn-table thead th {
+  background-color: #f1f5f9;
+  color: var(--tn-navy);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  border-bottom: 2px solid var(--tn-border);
+  white-space: nowrap;
+}
+
+.tn-table tbody td {
+  vertical-align: middle;
+  font-size: 0.92rem;
+}
+
+/* Badges Jenis Transportasi */
+.badge-moda {
+  font-weight: 600;
+  padding: 0.35em 0.7em;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-bus { background-color: #dcfce7; color: #166534; }
+.badge-kereta { background-color: #ffedd5; color: #9a3412; }
+.badge-travel { background-color: #dbeafe; color: #1e40af; }
+
+/* Badges Status Pesanan & Pembayaran */
+.badge-status-lunas,
+.badge-status-berhasil { background-color: #dcfce7; color: #166534; }
+.badge-status-diproses { background-color: #dbeafe; color: #1e40af; }
+.badge-status-menunggu { background-color: #fef3c7; color: #92400e; }
+.badge-status-dibatalkan { background-color: #fee2e2; color: #991b1b; }
+
+/* Kategori Harga (CASE WHEN) */
+.badge-kat-mahal { background-color: #fee2e2; color: #991b1b; }
+.badge-kat-menengah { background-color: #fef3c7; color: #92400e; }
+.badge-kat-ekonomis { background-color: #dcfce7; color: #166534; }
+
+/* Progress Bars (Laporan) */
+.tn-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.tn-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* Step Number */
+.tn-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tn-navy);
+  color: #ffffff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* E-Ticket Box */
+.tn-eticket {
+  border: 2px dashed #cbd5e1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.tn-eticket-header {
+  background: var(--tn-navy);
+  color: #ffffff;
+  padding: 1rem 1.25rem;
+}
+
+/* Footer */
+.tn-footer {
+  background-color: var(--tn-navy-dark);
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 3rem;
+}
+
+.tn-footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.tn-footer a:hover {
+  color: var(--tn-amber);
+}
+
+@media (max-width: 767.98px) {
+  .tn-page-header { padding: 1.25rem; }
+  .tn-hero { border-radius: 1.1rem; }
+}
+
+@media print {
+  .no-print,
+  .tn-navbar,
+  .tn-footer,
+  .btn,
+  .modal-footer,
+  .modal-header .btn-close {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .tn-card,
+  .tn-page-header {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  .tn-page-header * {
+    color: #000000 !important;
+  }
+}

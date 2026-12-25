@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan &amp; Informasi — Sistem Agen Tiket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="laporan">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark tn-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <span>U Ticket</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="master.html"><i class="bi bi-database me-1"></i>Data Master</a></li>
+            <li class="nav-item"><a class="nav-link" href="transaksi.html"><i class="bi bi-receipt me-1"></i>Data Transaksi</a></li>
+            <li class="nav-item"><a class="nav-link" href="formulir.html"><i class="bi bi-ui-checks me-1"></i>Formulir</a></li>
+            <li class="nav-item"><a class="nav-link active" href="laporan.html"><i class="bi bi-bar-chart-line me-1"></i>Laporan</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    <section class="tn-hero-header mb-4 text-center d-flex flex-column align-items-center gap-3">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Laporan &amp; Agregasi Data</h1>
+        <p class="mb-0 opacity-75">Menampilkan hasil agregat COUNT, AVG, MIN, MAX, SUM, dan view v_detail_pesanan &bull; <span id="tanggalCetakLaporan">-</span></p>
+      </div>
+      <div class="d-flex flex-wrap gap-2 no-print">
+        <select id="lapFilterStatus" class="form-select form-select-sm w-auto">
+          <option value="Semua">Semua Status</option>
+          <option value="Lunas">Lunas</option>
+          <option value="Diproses">Diproses</option>
+          <option value="Menunggu">Menunggu</option>
+          <option value="Dibatalkan">Dibatalkan</option>
+        </select>
+        <button type="button" id="btnPrintLaporan" class="btn btn-sm btn-tn-amber"><i class="bi bi-printer me-1"></i>Cetak Laporan</button>
+      </div>
+    </section>
+
+    <section class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="tn-card tn-stat-card navy p-3 h-100">
+          <div class="small text-muted">COUNT(*) Pesanan</div>
+          <div class="fs-3 fw-bold mt-1" id="aggJumlahPesanan">0</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="tn-card tn-stat-card p-3 h-100">
+          <div class="small text-muted">AVG(harga) Jadwal</div>
+          <div class="fs-5 fw-bold mt-2" id="aggAvgHarga">Rp 0</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="tn-card tn-stat-card amber p-3 h-100">
+          <div class="small text-muted">MIN &ndash; MAX Harga</div>
+          <div class="fs-6 fw-bold mt-2" id="aggMinMax">Rp 0</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="tn-card tn-stat-card green p-3 h-100">
+          <div class="small text-muted">SUM(total_bayar)</div>
+          <div class="fs-5 fw-bold text-success mt-2" id="aggTotalBayar">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="tn-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3"><i class="bi bi-pie-chart-fill me-2 text-warning"></i>GROUP BY status_pesanan</h2>
+          <div id="chartStatusContainer"></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="tn-card p-4 h-100">
+          <h2 class="h5 fw-bold mb-3"><i class="bi bi-bar-chart-fill me-2 text-primary"></i>GROUP BY metode_pembayaran</h2>
+          <div id="chartMetodeContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tn-card p-3 p-md-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">View v_detail_pesanan</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover tn-table align-middle mb-0">
+          <thead>
+            <tr><th>ID</th><th>Pelanggan</th><th>Agen</th><th>Transportasi</th><th>Rute</th><th class="text-center">Jumlah</th><th class="text-center">Status</th></tr>
+          </thead>
+          <tbody id="tbodyLaporan"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tn-footer py-4">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-7 small">
+          <strong class="text-white">Sistem Agen Tiket</strong> &mdash; Firman Andika Putra (25670050) &amp; Arnanza Amirul Khafi (25670069).
+        </div>
+        <div class="col-md-5 text-md-end small">
+          <button type="button" id="btnResetDemo" class="btn btn-sm btn-outline-light me-2">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Data Demo
+          </button>
+          <a href="index.html">Beranda</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
